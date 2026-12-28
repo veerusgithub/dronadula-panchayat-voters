@@ -54,11 +54,13 @@
   }
 
   async function loadApp(uid) {
-    const m = await dbGet(`members/${uid}`);
-    if (!m) throw new Error('This account is not approved. Ask the admin.');
-    session = { uid, username: m.username || uid, name: m.name || m.username || uid, role: m.role || 'member', scope: m.scope || '' };
+    // Only the owner can read the key; the database rules refuse every other account.
+    session = { uid, username: 'owner', name: 'Owner', role: 'admin', scope: 'all' };
+    let secret;
+    try { secret = await dbGet('secrets/dataKey'); }
+    catch (e) { session = null; throw new Error('This app is private. Access denied.'); }
 
-    const key = await crypto.subtle.importKey('raw', Uint8Array.from(atob(await dbGet('secrets/dataKey')), c => c.charCodeAt(0)), 'AES-GCM', false, ['decrypt']);
+    const key = await crypto.subtle.importKey('raw', Uint8Array.from(atob(secret), c => c.charCodeAt(0)), 'AES-GCM', false, ['decrypt']);
     const enc = new Uint8Array(await (await rawFetch('data.enc', { cache: 'no-cache' })).arrayBuffer());
     const gz = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: enc.slice(0, 12) }, key, enc.slice(12));
     const code = await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
@@ -91,7 +93,6 @@
       el('auth-gate').remove();
       document.getElementById('add-btn')?.insertAdjacentHTML('afterend', '<button id="logout-btn" type="button" class="px-2 py-1.5 rounded-lg bg-white/15 text-white text-xs font-bold">Exit</button>');
       el('logout-btn')?.addEventListener('click', signOut);
-      if (session.role !== 'admin') el('reset-progress-btn')?.classList.add('hidden');
     };
     const fail = e => { el('auth-submit').disabled = false; el('auth-error').textContent = e.message; };
 

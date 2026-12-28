@@ -2,29 +2,11 @@
   "rules": {
     ".read": false,
     ".write": false,
-    "members": {
-      "$uid": { ".read": "auth != null && auth.uid === $uid" }
-    },
-    "secrets": { ".read": "auth != null && root.child('members').child(auth.uid).exists()" },
+    "secrets": { ".read": "auth != null && auth.uid === 'OWNER_UID'" },
     "rooms": {
       "dronadula_main": {
-        ".read": "auth != null && root.child('members').child(auth.uid).exists()",
-        "campaign": {
-          "$gp": {
-            ".write": "auth != null && (root.child('members/' + auth.uid + '/role').val() === 'admin' || (root.child('voterWard').child($gp).exists() && root.child('members').child(auth.uid).child('wards').child(root.child('voterWard').child($gp).val()).val() === true))",
-            "$field": { ".validate": "!newData.isString() || (newData.val().length < 500 && !newData.val().matches(/[<>\"]/))" }
-          }
-        },
-        "auditLog": {
-          "$id": {
-            ".write": "auth != null && !data.exists() && root.child('members').child(auth.uid).exists()",
-            ".validate": "newData.child('uid').val() === auth.uid"
-          }
-        },
-        "mergedHouses": { ".write": "auth != null && root.child('members/' + auth.uid + '/role').val() === 'admin'" },
-        "dismissedCombos": { ".write": "auth != null && root.child('members/' + auth.uid + '/role').val() === 'admin'" },
-        "dupDecisions": { ".write": "auth != null && root.child('members/' + auth.uid + '/role').val() === 'admin'" },
-        "contestants": { ".write": "auth != null && root.child('members/' + auth.uid + '/role').val() === 'admin'" }
+        ".read": "auth != null && auth.uid === 'OWNER_UID'",
+        ".write": "auth != null && auth.uid === 'OWNER_UID'"
       }
     }
   }
