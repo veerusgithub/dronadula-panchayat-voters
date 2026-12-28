@@ -2,11 +2,41 @@
   "rules": {
     ".read": false,
     ".write": false,
-    "secrets": { ".read": "auth != null && auth.uid === 'OWNER_UID'" },
+    "secrets": {
+      ".read": "auth != null && (auth.uid === 'mKAnTsLI1CXzPem6BzoRw79yyn03' || root.child('members').child(auth.uid).exists())"
+    },
     "rooms": {
       "dronadula_main": {
-        ".read": "auth != null && auth.uid === 'OWNER_UID'",
-        ".write": "auth != null && auth.uid === 'OWNER_UID'"
+        ".read": "auth != null && (auth.uid === 'mKAnTsLI1CXzPem6BzoRw79yyn03' || root.child('members').child(auth.uid).exists())",
+        ".write": "auth != null && (auth.uid === 'mKAnTsLI1CXzPem6BzoRw79yyn03' || root.child('members').child(auth.uid).exists())"
+      }
+    },
+    "members": {
+      ".read": "auth != null && auth.uid === 'mKAnTsLI1CXzPem6BzoRw79yyn03'",
+      ".write": "auth != null && auth.uid === 'mKAnTsLI1CXzPem6BzoRw79yyn03'",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid"
+      }
+    },
+    "requests": {
+      ".read": "auth != null && auth.uid === 'mKAnTsLI1CXzPem6BzoRw79yyn03'",
+      ".write": "auth != null && auth.uid === 'mKAnTsLI1CXzPem6BzoRw79yyn03'",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true",
+        ".validate": "newData.hasChildren(['email','name','at']) && newData.child('email').val() === auth.token.email",
+        "email": {
+          ".validate": "newData.isString()"
+        },
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "at": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
       }
     }
   }
