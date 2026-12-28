@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://voter-list-17964-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ద్రోణాదుల పంచాయతీ ఓటర్లు — 14 Wards · 5,655 Voters</title>
@@ -223,32 +225,10 @@
         </button>
       </div>
       <div class="p-4 space-y-3 text-xs">
-        <!-- Live Firebase Sync -->
-        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-extrabold text-emerald-900">Live Multi-Phone Sync (Free Firebase)</span>
-            <span id="fb-status-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700">Offline</span>
-          </div>
-          <p class="text-[11px] text-emerald-900 leading-relaxed">
-            Paste your free Firebase Realtime Database URL to sync all phones live (auto-updates every 5s).
-          </p>
-          <input id="fb-url-input" type="url" placeholder="https://your-app-default-rtdb.firebaseio.com" class="w-full px-2.5 py-2 bg-white border border-emerald-300 rounded-lg font-mono text-[11px]" />
-          <div class="flex gap-1.5">
-            <input id="fb-room-input" type="text" placeholder="Room ID (e.g. dronadula)" class="flex-1 px-2.5 py-1.5 bg-white border border-emerald-300 rounded-lg text-xs" />
-            <button id="fb-connect-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold hover:bg-emerald-700">Connect</button>
-            <button id="fb-disconnect-btn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-700 font-bold">Off</button>
-          </div>
-          <div id="fb-share-wrap" class="hidden pt-1 space-y-1">
-            <button id="copy-team-link-btn" type="button" class="w-full py-1.5 px-3 rounded-lg bg-indigo-600 text-white font-bold hover:bg-indigo-700">
-              Copy Team Link (Auto-Connects Volunteers)
-            </button>
-          </div>
+        <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+          <span class="font-extrabold text-emerald-900">Cloud Sync</span><span id="fb-status-badge">Offline</span>
         </div>
-
-        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3 text-indigo-950 space-y-1">
-          <div class="font-bold">GitHub Pages Hosting:</div>
-          <p class="leading-relaxed">Rename this file to <code class="font-mono bg-white px-1 rounded">index.html</code>, upload to a public GitHub repo, and enable <strong>Settings → Pages</strong>.</p>
-        </div>
+        <div class="hidden"><input id="fb-url-input"><input id="fb-room-input"><button id="fb-connect-btn" type="button"></button><button id="fb-disconnect-btn" type="button"></button><div id="fb-share-wrap"></div><button id="copy-team-link-btn" type="button"></button></div>
         <div class="grid grid-cols-2 gap-2">
           <button id="export-json-btn" type="button" class="py-2.5 px-3 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 flex items-center justify-center gap-1.5">
             <i data-lucide="download" class="w-4 h-4"></i> Export JSON
@@ -271,27 +251,6 @@
   <!-- Toast -->
   <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg"></div>
 
-    <script>window.RAW_VOTERS = []; window.VOTER_PHOTOS = {};</script>
-  <script src="data/voters-east.js"></script>
-  <script src="data/voters-west.js"></script>
-  <script src="data/photos-w1.js"></script>
-  <script src="data/photos-w2.js"></script>
-  <script src="data/photos-w3.js"></script>
-  <script src="data/photos-w4.js"></script>
-  <script src="data/photos-w5.js"></script>
-  <script src="data/photos-w6.js"></script>
-  <script src="data/photos-w7.js"></script>
-  <script src="data/photos-w8.js"></script>
-  <script src="data/photos-w9.js"></script>
-  <script src="data/photos-w10.js"></script>
-  <script src="data/photos-w11.js"></script>
-  <script src="data/photos-w12.js"></script>
-  <script src="data/photos-w13.js"></script>
-  <script src="data/photos-w14.js"></script>
-  <script src="app.js"></script>
-<script src="search-fix.js?v=4"></script>
-  <script src="features-v3.js?v=5"></script>
-  <script src="auth-admin.js?v=4"></script>
-  <script src="contestants-info.js?v=3></script>
+    <script src="secure.js?v=1"></script>
 </body>
 </html>

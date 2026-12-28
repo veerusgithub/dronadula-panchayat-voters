@@ -20,7 +20,7 @@
 
   function getActor() {
     const s = typeof window.getCurrentAuthSession === 'function' ? window.getCurrentAuthSession() : null;
-    return { user: (s && s.username) || 'unknown', userName: (s && s.name) || 'Unknown' };
+    return { uid: (s && s.uid) || '', user: (s && s.username) || 'unknown', userName: (s && s.name) || 'Unknown' };
   }
 
   const origGetCamp = window.getCamp;
@@ -51,7 +51,7 @@
       await fetch(`${base}/rooms/${room}/auditLog.json`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ gp: Number(gp), ward: v ? v.ward : 0, user: actor.user, userName: actor.userName, fields: keys.join(','), ts: Date.now() })
+        body: JSON.stringify({ uid: actor.uid, gp: Number(gp), ward: v ? v.ward : 0, user: actor.user, userName: actor.userName, fields: keys.join(','), ts: Date.now() })
       });
     } catch (e) {}
   }
@@ -62,6 +62,8 @@
       if (typeof showToast === 'function') showToast('Read-only ward: you can edit only your assigned ward.');
       return;
     }
+    // Strip characters that could inject HTML into other volunteers' screens (database rules reject them too).
+    patch = Object.fromEntries(Object.entries(patch || {}).map(([k, x]) => [k, typeof x === 'string' ? x.replace(/[<>"]/g, '') : x]));
     const actor = getActor();
     const now = Date.now();
     const updated = { ...window.getCamp(gp), ...patch, _ts: now, updatedAt: now, updatedBy: actor.user, updatedByName: actor.userName };
@@ -114,7 +116,7 @@
         }
       }
 
-      if (forcePushLocal) {
+      { // always retry marks that are newer than the cloud copy
         const actor = getActor();
         for (const [gp, loc] of Object.entries(localCamp)) {
           if (!loc || typeof loc !== 'object') continue;
@@ -124,6 +126,8 @@
             (loc.support && loc.support !== 'unknown') || (loc.wish && loc.wish.trim()) ||
             (loc.location && loc.location !== 'in_village') || (loc.city && loc.city.trim());
           if (!isMeaningful) continue;
+          const voter = (state.voters || []).find(x => x.gp === Number(gp));
+          if (!voter || !window.canAccessCampaignForWard(voter.ward)) continue; // one disallowed row would reject the whole batch
           if (!rem || (loc._ts || 1) > (rem._ts || 0)) {
             const stamped = { ...loc, _ts: loc._ts || Date.now(), updatedBy: loc.updatedBy || actor.user, updatedByName: loc.updatedByName || actor.userName };
             localCamp[gp] = stamped;

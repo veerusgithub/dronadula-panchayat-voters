@@ -1,5 +1,5 @@
     const STORAGE_KEY = 'sliptrack_dronadula_v3';
-    const DEFAULT_FIREBASE_URL = '';
+    const DEFAULT_FIREBASE_URL = 'https://voter-list-17964-default-rtdb.firebaseio.com';
     const DEFAULT_ROOM = 'dronadula_main';
     let fbConfig = { url: DEFAULT_FIREBASE_URL, room: DEFAULT_ROOM };
     let syncTimer = null;
@@ -101,15 +101,6 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ [key]: val })
         });
-        if (saved.fbConfig && saved.fbConfig.url) fbConfig = saved.fbConfig;
-      } catch (e) {}
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const fbParam = params.get('fb');
-        const roomParam = params.get('room');
-        if (fbParam) {
-          fbConfig = { url: cleanFbUrl(fbParam), room: roomParam || DEFAULT_ROOM };
-        }
       } catch (e) {}
     }
 
