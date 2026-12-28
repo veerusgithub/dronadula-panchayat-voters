@@ -1,8 +1,8 @@
 // secure.js — Firebase sign-in, authenticated DB requests, and loading of encrypted voter data.
 (function () {
   'use strict';
-  const API_KEY = 'PASTE_FIREBASE_WEB_API_KEY'; // public identifier; access is enforced by database rules
-  const DB = 'https://voter-list-17964-default-rtdb.firebaseio.com';
+  const API_KEY = 'AIzaSyAjX3UyHiXLAyv001F-_P3T9EicozgZmOw'; // public identifier; access is enforced by database rules
+  const DB = 'https://dronadula-panchayat-default-rtdb.asia-southeast1.firebasedatabase.app';
   const USER_DOMAIN = '@dronadula.app'; // username "ward3" signs in as ward3@dronadula.app
   const TOKEN_KEY = 'dronadula_refresh_v1';
   const rawFetch = window.fetch.bind(window);
@@ -68,9 +68,9 @@
     const blob = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
     await addScript(blob); URL.revokeObjectURL(blob);
 
-    await addScript('app.js?v=2');
+    await addScript('app.js?v=3');
     document.dispatchEvent(new Event('DOMContentLoaded')); // app.js waits for this event, which has already fired
-    for (const f of ['search-fix.js?v=5', 'features-v3.js?v=6', 'contestants-info.js?v=4']) await addScript(f);
+    for (const f of ['search-fix.js?v=5', 'features-v3.js?v=7', 'contestants-info.js?v=5']) await addScript(f);
   }
 
   function signOut() { localStorage.removeItem(TOKEN_KEY); location.reload(); }

@@ -1,5 +1,5 @@
     const STORAGE_KEY = 'sliptrack_dronadula_v3';
-    const DEFAULT_FIREBASE_URL = 'https://voter-list-17964-default-rtdb.firebaseio.com';
+    const DEFAULT_FIREBASE_URL = 'https://dronadula-panchayat-default-rtdb.asia-southeast1.firebasedatabase.app';
     const DEFAULT_ROOM = 'dronadula_main';
     let fbConfig = { url: DEFAULT_FIREBASE_URL, room: DEFAULT_ROOM };
     let syncTimer = null;

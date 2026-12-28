@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  const FIREBASE_DEFAULT_URL = 'https://voter-list-17964-default-rtdb.firebaseio.com';
+  const FIREBASE_DEFAULT_URL = 'https://dronadula-panchayat-default-rtdb.asia-southeast1.firebasedatabase.app';
   const FIREBASE_DEFAULT_ROOM = 'dronadula_main';
   const FB_CFG_BACKUP_KEY = 'dronadula_fb_cfg_v1';
 

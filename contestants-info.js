@@ -3,7 +3,7 @@
   'use strict';
 
   const STORE_KEY = 'dronadula_contestants_v1';
-  const DEFAULT_FIREBASE_RTDB = 'https://voter-list-17964-default-rtdb.firebaseio.com';
+  const DEFAULT_FIREBASE_RTDB = 'https://dronadula-panchayat-default-rtdb.asia-southeast1.firebasedatabase.app';
   const DEFAULT_FIREBASE_ROOM = 'dronadula_main';
 
   let contestants = { president: {}, wards: {} };
